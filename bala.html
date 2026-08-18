@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For My Pondatti 💙</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    font-family:Arial,sans-serif;
+
+    background:
+    radial-gradient(circle at top,#4facfe,#0066cc 45%,#001f5c);
+}
+
+.glow{
+    position:fixed;
+    width:500px;
+    height:500px;
+    background:rgba(0,170,255,0.25);
+    border-radius:50%;
+    filter:blur(80px);
+    animation:pulse 4s ease-in-out infinite;
+    pointer-events:none;
+}
+
+@keyframes pulse{
+    0%,100%{
+        transform:scale(1);
+        opacity:.5;
+    }
+
+    50%{
+        transform:scale(1.3);
+        opacity:.8;
+    }
+}
+
+.celebration{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+}
+
+.confetti{
+    position:absolute;
+    width:9px;
+    height:15px;
+    top:-20px;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    0%{
+        transform:translateY(-20px) rotate(0deg);
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(110vh) rotate(720deg);
+        opacity:0;
+    }
+}
+
+.emoji{
+    position:absolute;
+    bottom:-60px;
+    font-size:25px;
+    pointer-events:none;
+    animation:emojiFloat linear infinite;
+
+    filter:
+    drop-shadow(
+        0 0 8px rgba(255,255,255,0.6)
+    );
+}
+
+@keyframes emojiFloat{
+
+    0%{
+        transform:
+        translateY(0)
+        rotate(0deg)
+        scale(.7);
+
+        opacity:0;
+    }
+
+    15%{
+        opacity:1;
+    }
+
+    50%{
+        transform:
+        translateY(-50vh)
+        rotate(180deg)
+        scale(1);
+    }
+
+    100%{
+        transform:
+        translateY(-115vh)
+        rotate(360deg)
+        scale(1.2);
+
+        opacity:0;
+    }
+}
+
+
+/* =========================
+   MAIN CARD
+========================= */
+
+.card{
+    width:320px;
+    height:440px;
+
+    position:relative;
+    z-index:5;
+
+    padding:12px;
+
+    border-radius:25px;
+
+    background:rgba(255,255,255,0.18);
+
+    backdrop-filter:blur(12px);
+
+    border:2px solid rgba(255,255,255,0.45);
+
+    box-shadow:
+    0 20px 50px rgba(0,0,0,0.45),
+    0 0 35px rgba(0,190,255,0.5);
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    animation:cardFloat 4s ease-in-out infinite;
+}
+
+@keyframes cardFloat{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-10px);
+    }
+}
+
+.photo{
+    width:100%;
+    height:310px;
+
+    border-radius:18px;
+
+    object-fit:cover;
+
+    border:3px solid white;
+
+    box-shadow:
+    0 8px 25px rgba(0,0,0,0.35);
+}
+
+.love-btn{
+
+    margin-top:25px;
+
+    padding:14px 25px;
+
+    border:none;
+
+    border-radius:30px;
+
+    background:
+    linear-gradient(
+        45deg,
+        #ff4d88,
+        #ff79aa,
+        #ff4d88
+    );
+
+    background-size:200%;
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    box-shadow:
+    0 8px 20px rgba(255,0,100,0.35);
+
+    animation:buttonGlow 2s ease-in-out infinite;
+}
+
+@keyframes buttonGlow{
+
+    0%,100%{
+        transform:scale(1);
+
+        box-shadow:
+        0 8px 20px rgba(255,0,100,0.35);
+    }
+
+    50%{
+        transform:scale(1.05);
+
+        box-shadow:
+        0 10px 30px rgba(255,0,100,0.6);
+    }
+}
+
+
+/* =========================
+   GALLERY
+========================= */
+
+.gallery{
+    position:fixed;
+    inset:0;
+
+    z-index:20;
+
+    display:none;
+
+    flex-direction:column;
+
+    align-items:center;
+    justify-content:center;
+
+    padding:20px;
+
+    background:
+    radial-gradient(
+        circle at top,
+        #4facfe,
+        #0066cc 45%,
+        #001f5c
+    );
+
+    overflow:hidden;
+}
+
+.gallery h1{
+
+    color:white;
+
+    font-size:27px;
+
+    margin-bottom:8px;
+
+    text-shadow:
+    0 0 15px rgba(255,255,255,.7);
+}
+
+.gallery p{
+
+    color:#e8f8ff;
+
+    font-size:14px;
+
+    margin-bottom:18px;
+}
+
+
+/* =========================
+   SLIDER
+========================= */
+
+.slider{
+
+    width:min(330px,90vw);
+
+    height:min(430px,62vh);
+
+    position:relative;
+
+    overflow:hidden;
+
+    border-radius:25px;
+
+    border:3px solid rgba(255,255,255,.8);
+
+    box-shadow:
+    0 20px 50px rgba(0,0,0,.5),
+    0 0 30px rgba(0,200,255,.6);
+
+    background:rgba(255,255,255,.15);
+
+    touch-action:pan-y;
+}
+
+.slides{
+
+    height:100%;
+
+    display:flex;
+
+    transition:
+    transform .45s ease;
+}
+
+.slide{
+
+    min-width:100%;
+
+    height:100%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+}
+
+.slide img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+    user-select:none;
+
+    -webkit-user-drag:none;
+}
+
+
+/* =========================
+   ARROWS
+========================= */
+
+.arrow{
+
+    position:absolute;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    width:45px;
+
+    height:45px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:rgba(0,0,0,.45);
+
+    color:white;
+
+    font-size:25px;
+
+    cursor:pointer;
+
+    z-index:5;
+
+    backdrop-filter:blur(5px);
+}
+
+.arrow:hover{
+
+    background:
+    rgba(255,255,255,.3);
+}
+
+.prev{
+    left:10px;
+}
+
+.next{
+    right:10px;
+}
+
+
+/* =========================
+   DOTS
+========================= */
+
+.dots{
+
+    display:flex;
+
+    gap:7px;
+
+    margin-top:15px;
+}
+
+.dot{
+
+    width:9px;
+
+    height:9px;
+
+    border-radius:50%;
+
+    background:
+    rgba(255,255,255,.4);
+
+    transition:.3s;
+}
+
+.dot.active{
+
+    background:white;
+
+    transform:scale(1.3);
+
+    box-shadow:
+    0 0 10px white;
+}
+
+
+/* =========================
+   BACK BUTTON
+========================= */
+
+.back-btn{
+
+    margin-top:18px;
+
+    padding:11px 22px;
+
+    border:none;
+
+    border-radius:25px;
+
+    background:
+    rgba(255,255,255,.2);
+
+    border:
+    1px solid rgba(255,255,255,.5);
+
+    color:white;
+
+    font-size:15px;
+
+    cursor:pointer;
+
+    backdrop-filter:blur(8px);
+}
+
+.back-btn:hover{
+
+    background:
+    rgba(255,255,255,.35);
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:500px){
+
+    .card{
+
+        width:290px;
+
+        height:410px;
+    }
+
+    .photo{
+
+        height:285px;
+    }
+
+    .slider{
+
+        width:88vw;
+
+        height:60vh;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- BLUE GLOW -->
+
+<div class="glow"></div>
+
+
+<!-- CONFETTI -->
+
+<div
+class="celebration"
+id="celebration">
+</div>
+
+
+<!-- FLOATING EMOJIS -->
+
+<div id="emojiContainer"></div>
+
+
+<!-- ================================================= -->
+<!-- 🃏 FIRST SCREEN -->
+<!-- ================================================= -->
+
+<div
+class="card"
+id="mainCard">
+
+    <img
+        class="photo"
+        src="https://i.postimg.cc/6pV0XMfk/bd797914-3d68-4667-ad50-2b8ebe2fc2b6.jpg"
+        alt="Special Photo"
+    >
+
+    <button
+        class="love-btn"
+        onclick="openGallery()">
+
+        For my pondatti 😚💋
+
+    </button>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- 💙 PHOTO GALLERY -->
+<!-- ================================================= -->
+
+<div
+class="gallery"
+id="gallery">
+
+    <h1>
+        Our Beautiful Memories 💙
+    </h1>
+
+    <p>
+        Swipe left or right to see the photos 💕
+    </p>
+
+
+    <!-- SLIDER -->
+
+    <div
+    class="slider"
+    id="slider">
+
+
+        <div
+        class="slides"
+        id="slides">
+
+
+            <!-- PHOTO 1 -->
+
+            <div class="slide">
+
+                <img
+                src="https://i.postimg.cc/wvnfv7Rz/6c710419-ee33-4d2d-9015-589a69ec15e2.jpg"
+                alt="Photo 1">
+
+            </div>
+
+
+            <!-- PHOTO 2 -->
+
+            <div class="slide">
+
+                <img
+                src="https://i.postimg.cc/cCMRSHQc/f85889fe-c040-47a3-8754-c65318f1b7df.jpg"
+                alt="Photo 2">
+
+            </div>
+
+
+            <!-- PHOTO 3 -->
+
+            <div class="slide">
+
+                <img
+                src="https://i.postimg.cc/m2LM9T3D/f8d872d2-be98-4d51-8d57-d26b7fa0f66c.jpg"
+                alt="Photo 3">
+
+            </div>
+
+
+            <!-- PHOTO 4 -->
+
+            <div class="slide">
+
+                <img
+                src="https://i.postimg.cc/kGf2stQz/a072c93f-862b-4662-9da5-ec8e66d53557.jpg"
+                alt="Photo 4">
+
+            </div>
+
+
+            <!-- PHOTO 5 -->
+
+            <div class="slide">
+
+                <img
+                src="https://i.postimg.cc/YSYjVPNx/4ba7ad8f-01f2-4e6a-8e46-e88563cb370b.jpg"
+                alt="Photo 5">
+
+            </div>
+
+
+            <!-- PHOTO 6 -->
+
+            <div class="slide">
+
+                <img
+                src="https://i.postimg.cc/g0F2vD9z/c0b25485-62aa-4c1a-a291-dc477aacb007.jpg"
+                alt="Photo 6">
+
+            </div>
+
+
+            <!-- PHOTO 7 -->
+
+            <div class="slide">
+
+                <img
+                src="https://i.postimg.cc/7PsPBDvR/c539afb5-6390-4044-bb2c-ad03baff5175.jpgK"
+                alt="Photo 7">
+
+            </div>
+
+
+            <!-- PHOTO 8 -->
+
+            <div class="slide">
+
+                <img
+                src="https://i.postimg.cc/wT510ZVV/56dc072d-bf3e-42e6-99d5-bc3ce83f3e84.png"
+                alt="Photo 8">
+
+            </div>
+
+
+        </div>
+
+
+        <!-- PREVIOUS -->
+
+        <button
+        class="arrow prev"
+        onclick="previousPhoto()">
+
+            ‹
+
+        </button>
+
+
+        <!-- NEXT -->
+
+        <button
+        class="arrow next"
+        onclick="nextPhoto()">
+
+            ›
+
+        </button>
+
+
+    </div>
+
+
+    <!-- DOTS -->
+
+    <div
+    class="dots"
+    id="dots">
+    </div>
+
+
+    <!-- BACK -->
+
+    <button
+    class="back-btn"
+    onclick="closeGallery()">
+
+        ← Back
+
+    </button>
+
+</div>
+
+
+<script>
+
+
+/* ================================================= */
+/* 🎉 CONFETTI */
+/* ================================================= */
+
+const celebration =
+document.getElementById(
+    "celebration"
+);
+
+const colors = [
+
+    "#ffffff",
+    "#00d9ff",
+    "#ffd700",
+    "#ff4d88",
+    "#7cffcb"
+
+];
+
+for(let i=0;i<70;i++){
+
+    const confetti =
+    document.createElement("div");
+
+    confetti.className =
+    "confetti";
+
+    confetti.style.left =
+    Math.random()*100+"%";
+
+    confetti.style.background =
+    colors[
+        Math.floor(
+            Math.random()*
+            colors.length
+        )
+    ];
+
+    confetti.style.animationDuration =
+    (3+Math.random()*5)+"s";
+
+    confetti.style.animationDelay =
+    Math.random()*5+"s";
+
+    celebration.appendChild(
+        confetti
+    );
+
+}
+
+
+/* ================================================= */
+/* 💕 FLOATING EMOJIS */
+/* ================================================= */
+
+const emojiContainer =
+document.getElementById(
+    "emojiContainer"
+);
+
+const loveEmojis = [
+
+    "😚",
+    "💎",
+    "💋",
+    "🫂",
+    "🌎",
+    "💗",
+    "✨",
+    "💌"
+
+];
+
+function createEmoji(){
+
+    const emoji =
+    document.createElement("div");
+
+    emoji.className =
+    "emoji";
+
+    emoji.innerText =
+    loveEmojis[
+        Math.floor(
+            Math.random()*
+            loveEmojis.length
+        )
+    ];
+
+    emoji.style.left =
+    Math.random()*100+"%";
+
+    emoji.style.fontSize =
+    (20+Math.random()*18)+"px";
+
+    emoji.style.animationDuration =
+    (5+Math.random()*5)+"s";
+
+    emojiContainer.appendChild(
+        emoji
+    );
+
+    setTimeout(()=>{
+
+        emoji.remove();
+
+    },10000);
+
+}
+
+
+setInterval(
+    createEmoji,
+    500
+);
+
+
+for(let i=0;i<15;i++){
+
+    setTimeout(
+        createEmoji,
+        i*300
+    );
+
+}
+
+
+/* ================================================= */
+/* 💙 OPEN / CLOSE GALLERY */
+/* ================================================= */
+
+const mainCard =
+document.getElementById(
+    "mainCard"
+);
+
+const gallery =
+document.getElementById(
+    "gallery"
+);
+
+
+function openGallery(){
+
+    mainCard.style.display =
+    "none";
+
+    gallery.style.display =
+    "flex";
+
+}
+
+
+function closeGallery(){
+
+    gallery.style.display =
+    "none";
+
+    mainCard.style.display =
+    "flex";
+
+}
+
+
+/* ================================================= */
+/* 🖼️ PHOTO SLIDER */
+/* ================================================= */
+
+const slides =
+document.getElementById(
+    "slides"
+);
+
+
+/* ⭐ ONLY 8 PHOTOS */
+
+const totalPhotos = 8;
+
+let currentPhoto = 0;
+
+
+/* ================================================= */
+/* 🔵 CREATE 8 DOTS */
+/* ================================================= */
+
+const dots =
+document.getElementById(
+    "dots"
+);
+
+
+for(
+    let i=0;
+    i<totalPhotos;
+    i++
+){
+
+    const dot =
+    document.createElement(
+        "div"
+    );
+
+    dot.className =
+    "dot";
+
+
+    if(i===0){
+
+        dot.classList.add(
+            "active"
+        );
+
+    }
+
+
+    dot.onclick=()=>{
+
+        currentPhoto=i;
+
+        updateSlider();
+
+    };
+
+
+    dots.appendChild(
+        dot
+    );
+
+}
+
+
+/* ================================================= */
+/* 🔄 UPDATE SLIDER */
+/* ================================================= */
+
+function updateSlider(){
+
+    slides.style.transform =
+    `translateX(-${currentPhoto * 100}%)`;
+
+
+    document
+    .querySelectorAll(".dot")
+    .forEach(
+        (dot,index)=>{
+
+            dot.classList.toggle(
+                "active",
+                index===currentPhoto
+            );
+
+        }
+    );
+
+}
+
+
+/* ================================================= */
+/* ➡️ NEXT PHOTO */
+/* ================================================= */
+
+function nextPhoto(){
+
+    if(
+        currentPhoto <
+        totalPhotos-1
+    ){
+
+        currentPhoto++;
+
+    }
+
+    else{
+
+        currentPhoto=0;
+
+    }
+
+    updateSlider();
+
+}
+
+
+/* ================================================= */
+/* ⬅️ PREVIOUS PHOTO */
+/* ================================================= */
+
+function previousPhoto(){
+
+    if(
+        currentPhoto>0
+    ){
+
+        currentPhoto--;
+
+    }
+
+    else{
+
+        currentPhoto =
+        totalPhotos-1;
+
+    }
+
+    updateSlider();
+
+}
+
+
+/* ================================================= */
+/* 👆 MOBILE SWIPE */
+/* ================================================= */
+
+const slider =
+document.getElementById(
+    "slider"
+);
+
+let startX=0;
+
+let endX=0;
+
+
+slider.addEventListener(
+    "touchstart",
+    function(e){
+
+        startX =
+        e.touches[0].clientX;
+
+    },
+    {passive:true}
+);
+
+
+slider.addEventListener(
+    "touchend",
+    function(e){
+
+        endX =
+        e.changedTouches[0].clientX;
+
+        handleSwipe();
+
+    },
+    {passive:true}
+);
+
+
+function handleSwipe(){
+
+    const difference =
+    startX-endX;
+
+
+    /* Swipe left */
+
+    if(
+        difference>50
+    ){
+
+        nextPhoto();
+
+    }
+
+
+    /* Swipe right */
+
+    else if(
+        difference<-50
+    ){
+
+        previousPhoto();
+
+    }
+
+}
+
+
+/* ================================================= */
+/* 🖱️ DESKTOP MOUSE DRAG */
+/* ================================================= */
+
+let mouseStart=0;
+
+let mouseEnd=0;
+
+let isDragging=false;
+
+
+slider.addEventListener(
+    "mousedown",
+    function(e){
+
+        isDragging=true;
+
+        mouseStart=
+        e.clientX;
+
+    }
+);
+
+
+slider.addEventListener(
+    "mouseup",
+    function(e){
+
+        if(!isDragging)
+        return;
+
+        mouseEnd=
+        e.clientX;
+
+
+        const difference =
+        mouseStart-mouseEnd;
+
+
+        if(
+            difference>50
+        ){
+
+            nextPhoto();
+
+        }
+
+        else if(
+            difference<-50
+        ){
+
+            previousPhoto();
+
+        }
+
+
+        isDragging=false;
+
+    }
+);
+
+</script>
+
+</body>
+</html>
