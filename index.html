@@ -472,6 +472,43 @@ body{
 
 
 /* =========================
+   MUSIC BUTTON
+========================= */
+
+.music-btn{
+
+    position:fixed;
+
+    top:18px;
+    right:18px;
+
+    z-index:100;
+
+    width:45px;
+    height:45px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.2);
+
+    border:1px solid rgba(255,255,255,.5);
+
+    color:white;
+
+    font-size:20px;
+
+    cursor:pointer;
+
+    backdrop-filter:blur(8px);
+
+    box-shadow:
+    0 0 15px rgba(255,255,255,.25);
+}
+
+
+/* =========================
    MOBILE
 ========================= */
 
@@ -502,6 +539,34 @@ body{
 </head>
 
 <body>
+
+
+<!-- ================================================= -->
+<!-- 🎵 BACKGROUND SONG -->
+<!-- ================================================= -->
+
+<audio
+    id="backgroundMusic"
+    loop
+    preload="auto">
+
+    <source
+        src="https://files.catbox.moe/8whteu.mp3"
+        type="audio/mpeg">
+
+</audio>
+
+
+<!-- MUSIC ON/OFF BUTTON -->
+
+<button
+    class="music-btn"
+    id="musicButton"
+    onclick="toggleMusic()">
+
+    🎵
+
+</button>
 
 
 <!-- BLUE GLOW -->
@@ -717,6 +782,114 @@ id="gallery">
 
 
 /* ================================================= */
+/* 🎵 BACKGROUND MUSIC */
+/* ================================================= */
+
+const backgroundMusic =
+document.getElementById(
+    "backgroundMusic"
+);
+
+const musicButton =
+document.getElementById(
+    "musicButton"
+);
+
+
+/*
+   ⭐ SONG LINK PLACE ⭐
+
+   Change ONLY this:
+
+   REPLACE YOUR LINK
+
+   Example:
+
+   https://example.com/song.mp3
+
+*/
+
+
+function playMusic(){
+
+    backgroundMusic.volume = 0.5;
+
+    backgroundMusic.play()
+    .then(()=>{
+
+        musicButton.innerText = "🔊";
+
+    })
+    .catch(()=>{
+
+        /*
+        Browser autoplay blocked.
+        Music will start after
+        user's first click.
+        */
+
+        musicButton.innerText = "🎵";
+
+    });
+
+}
+
+
+/* Try autoplay */
+
+window.addEventListener(
+    "load",
+    function(){
+
+        playMusic();
+
+    }
+);
+
+
+/* Start music on first user interaction */
+
+document.addEventListener(
+    "click",
+    function(){
+
+        if(
+            backgroundMusic.paused
+        ){
+
+            playMusic();
+
+        }
+
+    },
+    {once:true}
+);
+
+
+/* Music ON / OFF */
+
+function toggleMusic(){
+
+    if(
+        backgroundMusic.paused
+    ){
+
+        playMusic();
+
+    }
+
+    else{
+
+        backgroundMusic.pause();
+
+        musicButton.innerText = "🔇";
+
+    }
+
+}
+
+
+/* ================================================= */
 /* 🎉 CONFETTI */
 /* ================================================= */
 
@@ -888,9 +1061,6 @@ const slides =
 document.getElementById(
     "slides"
 );
-
-
-/* ⭐ ONLY 8 PHOTOS */
 
 const totalPhotos = 8;
 
@@ -1071,8 +1241,6 @@ function handleSwipe(){
     startX-endX;
 
 
-    /* Swipe left */
-
     if(
         difference>50
     ){
@@ -1080,9 +1248,6 @@ function handleSwipe(){
         nextPhoto();
 
     }
-
-
-    /* Swipe right */
 
     else if(
         difference<-50
